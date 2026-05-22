@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qaalib Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════
+     SIDEBAR NAVIGATION
+════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">☕</div>
+      <span class="logo-text">Qaalib <strong>Coffee</strong></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="pos" title="POS">
+        <i class="ph ph-storefront"></i>
+        <span>POS</span>
+      </a>
+      <a href="#" class="nav-item" data-page="dashboard" title="Dashboard">
+        <i class="ph ph-squares-four"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="orders" title="Orders">
+        <i class="ph ph-receipt"></i>
+        <span>Orders</span>
+      </a>
+      <a href="#" class="nav-item" data-page="menu" title="Menu">
+        <i class="ph ph-fork-knife"></i>
+        <span>Menu</span>
+      </a>
+      <a href="#" class="nav-item" data-page="customers" title="Customers">
+        <i class="ph ph-users"></i>
+        <span>Customers</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics" title="Analytics">
+        <i class="ph ph-chart-line-up"></i>
+        <span>Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings" title="Settings">
+        <i class="ph ph-gear"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <i class="ph ph-moon" id="themeIcon"></i>
+      </button>
+      <div class="staff-badge">
+        <div class="staff-avatar">JD</div>
+        <div class="staff-info">
+          <span class="staff-name">Jane Doe</span>
+          <span class="staff-role">Cashier</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+     MAIN CONTENT AREA
+════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ── TOP HEADER BAR ── -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="ph ph-list"></i>
+      </button>
+      <div class="topbar-title" id="pageTitle">
+        <span>Qaalib Coffee <strong>VIP</strong></span>
+      </div>
+      <div class="topbar-search">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search items here..." />
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn notif-btn" id="notifBtn">
+          <i class="ph ph-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="icon-btn">
+          <i class="ph ph-browser"></i>
+        </button>
+        <button class="icon-btn">
+          <i class="ph ph-calendar"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════
+       PAGE: POS TERMINAL
+  ═══════════════════════════════════ -->
+    <section class="page active" id="page-pos">
+      <div class="pos-layout">
+
+        <!-- LEFT: PRODUCT PANEL -->
+        <div class="product-panel">
+
+          <!-- Category Tabs -->
+          <div class="category-tabs" id="categoryTabs">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Add New Item -->
+          <div class="panel-toolbar">
+            <button class="btn-add-item" id="addItemBtn">
+              <i class="ph ph-plus-circle"></i> ADD NEW ITEM
+            </button>
+            <span class="results-label" id="resultsLabel"></span>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="productGrid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT: CHECKOUT PANEL -->
+        <div class="checkout-panel">
+          <div class="checkout-header">
+            <div>
+              <h2>Checkout</h2>
+              <span class="terminal-id">Terminal #01</span>
+            </div>
+            <button class="icon-btn" id="addCustomerBtn" title="Add customer">
+              <i class="ph ph-user-plus"></i>
+            </button>
+          </div>
+
+          <!-- Customer badge (hidden until selected) -->
+          <div class="customer-tag hidden" id="customerTag">
+            <i class="ph ph-user"></i>
+            <span id="customerTagName">Walk-in</span>
+            <button onclick="clearCustomer()"><i class="ph ph-x"></i></button>
+          </div>
+
+          <!-- Order Items List -->
+          <div class="order-col-headers">
+            <span>NAME</span>
+            <span>QTY</span>
+          </div>
+          <div class="order-items" id="orderItems">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Empty cart state -->
+          <div class="cart-empty" id="cartEmpty">
+            <i class="ph ph-shopping-cart-simple"></i>
+            <p>No items yet</p>
+            <small>Tap a product to add it</small>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="order-summary">
+            <div class="summary-row">
+              <span>Discount (%)</span>
+              <div class="discount-input-wrap">
+                <input type="number" id="discountInput" value="0" min="0" max="100" step="1" />
+                <span>%</span>
+              </div>
+              <span id="discountDisplay">0.0%</span>
+            </div>
+            <div class="summary-row">
+              <span>Sub Total</span>
+              <span id="subTotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax <strong id="taxRateLabel">1.5%</strong></span>
+              <span id="taxAmount">$0.00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total">
+              <span>Total</span>
+              <span id="grandTotal">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="checkout-actions">
+            <button class="btn-cancel" id="cancelOrderBtn">Cancel Order</button>
+            <button class="btn-hold" id="holdOrderBtn">Hold Order</button>
+          </div>
+          <button class="btn-pay" id="payNowBtn">
+            Pay Now (<span id="payAmount">$0.00</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: DASHBOARD
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-dashboard">
+      <div class="page-inner">
+        <h1 class="page-heading">Dashboard</h1>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:#fff3e0;color:#e65100">
+              <i class="ph ph-currency-dollar"></i>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Today's Revenue</span>
+              <span class="kpi-value">$1,284.50</span>
+              <span class="kpi-delta positive">+12.5% vs yesterday</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:#e8f5e9;color:#2e7d32">
+              <i class="ph ph-receipt"></i>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Orders Today</span>
+              <span class="kpi-value">87</span>
+              <span class="kpi-delta positive">+8 vs yesterday</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:#fce4ec;color:#c62828">
+              <i class="ph ph-users-three"></i>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Customers</span>
+              <span class="kpi-value">342</span>
+              <span class="kpi-delta positive">+5 new today</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:#e3f2fd;color:#1565c0">
+              <i class="ph ph-coffee"></i>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Avg. Order Value</span>
+              <span class="kpi-value">$14.76</span>
+              <span class="kpi-delta negative">-2.1% vs yesterday</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders & Top Items -->
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <h3>Recent Orders</h3>
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTable"></tbody>
+            </table>
+          </div>
+          <div class="dash-card">
+            <h3>Top Selling Items</h3>
+            <div class="top-items-list" id="topItemsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: ORDERS
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-orders">
+      <div class="page-inner">
+        <h1 class="page-heading">Orders</h1>
+        <div class="orders-filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="held">On Hold</button>
+          <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div class="orders-table-wrap">
+          <table class="dash-table orders-table">
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Cashier</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: MENU MANAGEMENT
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-menu">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-heading">Menu Management</h1>
+          <button class="btn-primary" id="addMenuItemBtn">
+            <i class="ph ph-plus"></i> Add Item
+          </button>
+        </div>
+        <div class="menu-mgmt-grid" id="menuMgmtGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: CUSTOMERS
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-customers">
+      <div class="page-inner">
+        <div class="page-header-row">
+          <h1 class="page-heading">Customers</h1>
+          <button class="btn-primary"><i class="ph ph-user-plus"></i> Add Customer</button>
+        </div>
+        <div class="customers-grid" id="customersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: ANALYTICS
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-analytics">
+      <div class="page-inner">
+        <h1 class="page-heading">Sales Analytics</h1>
+        <div class="analytics-grid">
+          <div class="dash-card analytics-chart-card">
+            <h3>Weekly Revenue</h3>
+            <canvas id="revenueChart" height="180"></canvas>
+          </div>
+          <div class="dash-card analytics-chart-card">
+            <h3>Orders by Category</h3>
+            <canvas id="categoryChart" height="180"></canvas>
+          </div>
+        </div>
+        <div class="analytics-grid" style="margin-top:1.5rem">
+          <div class="dash-card">
+            <h3>Best Hours</h3>
+            <canvas id="hoursChart" height="160"></canvas>
+          </div>
+          <div class="dash-card">
+            <h3>Monthly Trend</h3>
+            <canvas id="monthChart" height="160"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PAGE: SETTINGS
+  ═══════════════════════════════════ -->
+    <section class="page" id="page-settings">
+      <div class="page-inner">
+        <h1 class="page-heading">Settings</h1>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3><i class="ph ph-storefront"></i> Shop Info</h3>
+            <div class="form-group">
+              <label>Shop Name</label>
+              <input type="text" class="settings-input" value="EspressoFlow Café" />
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" class="settings-input" value="123 Brew Street, Coffee City" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" class="settings-input" value="+1 (555) 234-5678" />
+            </div>
+            <button class="btn-primary">Save</button>
+          </div>
+          <div class="settings-card">
+            <h3><i class="ph ph-percent"></i> Tax & Pricing</h3>
+            <div class="form-group">
+              <label>Tax Rate (%)</label>
+              <input type="number" class="settings-input" id="taxRateSetting" value="1.5" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label>Currency Symbol</label>
+              <input type="text" class="settings-input" value="$" maxlength="3" />
+            </div>
+            <div class="form-group">
+              <label>Max Discount (%)</label>
+              <input type="number" class="settings-input" value="50" />
+            </div>
+            <button class="btn-primary" id="saveTaxBtn">Save</button>
+          </div>
+          <div class="settings-card">
+            <h3><i class="ph ph-printer"></i> Receipt</h3>
+            <div class="form-group">
+              <label>Receipt Header</label>
+              <textarea class="settings-input" rows="3">Thank you for visiting EspressoFlow!</textarea>
+            </div>
+            <div class="form-group">
+              <label>Footer Note</label>
+              <input type="text" class="settings-input" value="Please come again ☕" />
+            </div>
+            <button class="btn-primary">Save</button>
+          </div>
+          <div class="settings-card">
+            <h3><i class="ph ph-palette"></i> Appearance</h3>
+            <div class="form-group">
+              <label>Theme</label>
+              <select class="settings-input" id="themeSelect">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Accent Color</label>
+              <input type="color" class="settings-input color-input" value="#b5451b" id="accentColorPicker" />
+            </div>
+            <button class="btn-primary" id="applyAppearanceBtn">Apply</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+
+  <!-- ═══════════════════════════════════════
+     MODALS
+════════════════════════════════════════ -->
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay hidden" id="paymentModal">
+    <div class="modal payment-modal">
+      <div class="modal-header">
+        <h2>Payment</h2>
+        <button class="modal-close" id="closePaymentModal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="payment-amount-display">
+        <span>Amount Due</span>
+        <strong id="payModalAmount">$0.00</strong>
+      </div>
+      <div class="payment-methods">
+        <button class="pay-method active" data-method="cash"><i class="ph ph-money"></i> Cash</button>
+        <button class="pay-method" data-method="card"><i class="ph ph-credit-card"></i> Card</button>
+        <button class="pay-method" data-method="mobile"><i class="ph ph-device-mobile"></i> Mobile</button>
+      </div>
+      <!-- Cash Section -->
+      <div class="cash-section" id="cashSection">
+        <label>Cash Tendered</label>
+        <div class="cash-input-wrap">
+          <span>$</span>
+          <input type="number" id="cashTendered" placeholder="0.00" step="0.01" />
+        </div>
+        <div class="quick-cash">
+          <button onclick="quickCash(10)">$10</button>
+          <button onclick="quickCash(20)">$20</button>
+          <button onclick="quickCash(50)">$50</button>
+          <button onclick="quickCash(100)">$100</button>
+        </div>
+        <div class="change-row" id="changeRow">
+          <span>Change</span>
+          <strong id="changeAmount">$0.00</strong>
+        </div>
+      </div>
+      <button class="btn-pay-confirm" id="confirmPayBtn">
+        <i class="ph ph-check-circle"></i> Confirm Payment
+      </button>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div class="modal-overlay hidden" id="receiptModal">
+    <div class="modal receipt-modal">
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="receipt-logo">☕</div>
+        <h2 class="receipt-shop">EspressoFlow Café</h2>
+        <p class="receipt-address">123 Brew Street, Coffee City</p>
+        <div class="receipt-divider">- - - - - - - - - - - - - - - -</div>
+        <div class="receipt-meta">
+          <span id="receiptDate"></span>
+          <span id="receiptOrderNo"></span>
+        </div>
+        <div class="receipt-divider">- - - - - - - - - - - - - - - -</div>
+        <table class="receipt-items" id="receiptItemsTable"></table>
+        <div class="receipt-divider">- - - - - - - - - - - - - - - -</div>
+        <div class="receipt-totals" id="receiptTotals"></div>
+        <div class="receipt-divider">════════════════</div>
+        <p class="receipt-thanks">Thank you for visiting EspressoFlow!</p>
+        <p class="receipt-footer">Please come again ☕</p>
+      </div>
+      <div class="receipt-actions">
+        <button class="btn-primary" onclick="printReceipt()"><i class="ph ph-printer"></i> Print</button>
+        <button class="btn-outline" id="closeReceiptModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT PRODUCT MODAL -->
+  <div class="modal-overlay hidden" id="productModal">
+    <div class="modal product-modal">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Add New Item</h2>
+        <button class="modal-close" id="closeProductModal"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" class="settings-input" id="pmName" placeholder="e.g. Cappuccino" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" class="settings-input" id="pmPrice" placeholder="0.00" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select class="settings-input" id="pmCategory"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Image Emoji / URL</label>
+        <input type="text" class="settings-input" id="pmImage" placeholder="☕ or https://..." />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="cancelProductModal">Cancel</button>
+        <button class="btn-primary" id="saveProductBtn">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER SELECT MODAL -->
+  <div class="modal-overlay hidden" id="customerModal">
+    <div class="modal customer-select-modal">
+      <div class="modal-header">
+        <h2>Select Customer</h2>
+        <button class="modal-close" id="closeCustomerModal"><i class="ph ph-x"></i></button>
+      </div>
+      <input type="text" class="settings-input" id="customerSearch" placeholder="Search customer..." />
+      <div class="customer-list" id="customerSelectList"></div>
+      <button class="btn-outline" style="margin-top:1rem;width:100%" onclick="selectCustomer('Walk-in', null)">
+        Walk-in (No customer)
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
